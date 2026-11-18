@@ -10,6 +10,7 @@ import { LoggingInterceptor } from './common/logging/logging.interceptor';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
 import { SpreadHistoryModule } from './spread-history/spread-history.module';
+import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
 
 @Module({
   imports: [
@@ -19,6 +20,11 @@ import { SpreadHistoryModule } from './spread-history/spread-history.module';
       load: [configuration],
       validationSchema,
       validationOptions: { abortEarly: false, allowUnknown: true },
+    }),
+    // Must stay after ConfigModule.forRoot: it loads .env, which is read while this array is evaluated.
+    AuthModule.forRoot({
+      issuer: process.env.ISSUER_URL!,
+      audiences: process.env.AUTH_AUDIENCES!.split(','),
     }),
     CqrsModule.forRoot(),
     DatabaseModule,
@@ -32,6 +38,7 @@ import { SpreadHistoryModule } from './spread-history/spread-history.module';
     HealthModule,
   ],
   providers: [
+    ...AUTH_GUARDS,
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     {
       provide: APP_PIPE,
