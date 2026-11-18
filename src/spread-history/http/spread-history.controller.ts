@@ -8,7 +8,6 @@ import {
   Param,
   ParseUUIDPipe,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import type { SpreadHistoryItemV1, SpreadHistoryPageV1 } from '@cosmic-arcana/sdk';
@@ -22,20 +21,19 @@ import type {
   SpreadHistoryPage,
 } from '../domain/spread-history-entry';
 import { DEFAULT_PAGE_SIZE, GetSpreadHistoryDto } from './get-spread-history.dto';
-import { InternalTokenGuard } from './internal-token.guard';
+import { CurrentUser, HistoryScope, RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
 
-@UseGuards(InternalTokenGuard)
-@Controller('users/:userId/spread-history')
+@Controller('spread-history')
 export class SpreadHistoryController {
   constructor(
     private readonly queryBus: QueryBus,
     private readonly commandBus: CommandBus,
   ) {}
 
-  // TODO(auth): the user comes from the path until authority-service-api issues verified tokens.
+  @RequireScopes([HistoryScope.READ, SpreadScope.READ])
   @Get()
   async list(
-    @Param('userId', new ParseUUIDPipe()) userId: string,
+    @CurrentUser() userId: string,
     @Query() query: GetSpreadHistoryDto,
   ): Promise<SpreadHistoryPageV1> {
     let after: HistoryCursor | null = null;
@@ -66,9 +64,10 @@ export class SpreadHistoryController {
     };
   }
 
+  @RequireScopes([HistoryScope.READ, SpreadScope.READ])
   @Get(':spreadId')
   async one(
-    @Param('userId', new ParseUUIDPipe()) userId: string,
+    @CurrentUser() userId: string,
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
   ): Promise<SpreadHistoryItemV1> {
     const lookup: SpreadHistoryLookup = await this.queryBus.execute(
@@ -91,9 +90,10 @@ export class SpreadHistoryController {
     };
   }
 
+  @RequireScopes([HistoryScope.DELETE, SpreadScope.DELETE])
   @Delete(':spreadId')
   async remove(
-    @Param('userId', new ParseUUIDPipe()) userId: string,
+    @CurrentUser() userId: string,
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
   ): Promise<{ deleted: true }> {
     const deleted = await this.commandBus.execute(new SoftDeleteSpreadCommand(userId, spreadId));
