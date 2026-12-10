@@ -99,7 +99,9 @@ export class SpreadHistoryController {
     @CurrentUser() userId: string,
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
   ): Promise<{ deleted: true }> {
-    const deleted = await this.softDeleteSpread.execute(new SoftDeleteSpreadCommand(userId, spreadId));
+    const deleted = await this.softDeleteSpread.execute(
+      new SoftDeleteSpreadCommand(userId, spreadId),
+    );
     if (!deleted) {
       throw new NotFoundException('spread not found');
     }

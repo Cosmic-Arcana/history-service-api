@@ -1,7 +1,10 @@
 import { decodeCursor, encodeCursor, InvalidCursorError } from './history-cursor';
 
 describe('history cursor', () => {
-  const cursor = { createdAt: '2026-09-29T21:15:30.123Z', spreadId: 'f1e2d3c4-b5a6-4788-9900-112233445566' };
+  const cursor = {
+    createdAt: '2026-09-29T21:15:30.123Z',
+    spreadId: 'f1e2d3c4-b5a6-4788-9900-112233445566',
+  };
 
   it('survives a round trip', () => {
     expect(decodeCursor(encodeCursor(cursor))).toEqual(cursor);

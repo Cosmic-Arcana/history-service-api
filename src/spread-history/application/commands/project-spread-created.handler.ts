@@ -24,13 +24,13 @@ export class ProjectSpreadCreatedHandler {
     }
 
     await this.history.saveProjection({
-        spreadId: event.spreadId,
-        userId: event.userId,
-        question: spread.question,
-        cards: spread.cards,
-        prediction: spread.prediction,
-        createdAt: new Date(spread.createdAt),
-      });
+      spreadId: event.spreadId,
+      userId: event.userId,
+      question: spread.question,
+      cards: spread.cards,
+      prediction: spread.prediction,
+      createdAt: new Date(spread.createdAt),
+    });
     return 'applied';
   }
 }
