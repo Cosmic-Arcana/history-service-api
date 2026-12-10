@@ -17,37 +17,17 @@ import { SpreadHistoryEntity } from './spread-history.entity';
 export class TypeOrmSpreadHistoryRepository implements SpreadHistoryRepositoryPort {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
-  isProcessed(eventId: string): Promise<boolean> {
-    return this.dataSource.getRepository(InboxEntity).existsBy({ eventId });
-  }
-
-  applyOnce(record: InboxRecord, entry: SpreadHistoryEntry): Promise<boolean> {
-    return this.dataSource.transaction(async (manager) => {
-      const inbox = await manager
-        .createQueryBuilder()
-        .insert()
-        .into(InboxEntity)
-        .values({ ...record, processedAt: new Date() })
-        .orIgnore()
-        .returning('event_id')
-        .execute();
-
-      if ((inbox.raw as unknown[]).length === 0) {
-        return false;
-      }
-
-      await manager
-        .createQueryBuilder()
-        .insert()
-        .into(SpreadHistoryEntity)
-        .values({ ...entry, projectedAt: new Date() })
-        .orUpdate(
-          ['user_id', 'question', 'prediction', 'cards', 'created_at', 'projected_at'],
-          ['spread_id'],
-        )
-        .execute();
-      return true;
-    });
+  async saveProjection(entry: SpreadHistoryEntry): Promise<void> {
+    await this.dataSource
+      .getRepository(SpreadHistoryEntity)
+      .createQueryBuilder()
+      .insert()
+      .values({ ...entry, projectedAt: new Date() })
+      .orUpdate(
+        ['user_id', 'question', 'prediction', 'cards', 'created_at', 'projected_at'],
+        ['spread_id'],
+      )
+      .execute();
   }
 
   async findByUser(
