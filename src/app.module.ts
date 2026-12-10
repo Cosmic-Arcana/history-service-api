@@ -1,15 +1,13 @@
-import { MiddlewareConsumer, Module, NestModule, ValidationPipe } from '@nestjs/common';
-import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { CqrsModule } from '@nestjs/cqrs';
 import { BullModule } from '@nestjs/bullmq';
 import { configuration, type AppConfig } from './config/configuration';
 import { validationSchema } from './config/validation.schema';
-import { CorrelationMiddleware } from './common/correlation/correlation.middleware';
-import { LoggingInterceptor } from './common/logging/logging.interceptor';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
 import { SpreadHistoryModule } from './spread-history/spread-history.module';
+import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
 
 @Module({
   imports: [
@@ -18,9 +16,13 @@ import { SpreadHistoryModule } from './spread-history/spread-history.module';
       cache: true,
       load: [configuration],
       validationSchema,
-      validationOptions: { abortEarly: false, allowUnknown: true },
+      validationOptions: { libraryOptions: { abortEarly: false, allowUnknown: true } },
     }),
-    CqrsModule.forRoot(),
+    // Must stay after ConfigModule.forRoot: it loads .env, which is read while this array is evaluated.
+    AuthModule.forRoot({
+      issuer: process.env.ISSUER_URL!,
+      audiences: process.env.AUTH_AUDIENCES!.split(','),
+    }),
     DatabaseModule,
     BullModule.forRootAsync({
       inject: [ConfigService],
@@ -32,7 +34,7 @@ import { SpreadHistoryModule } from './spread-history/spread-history.module';
     HealthModule,
   ],
   providers: [
-    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+    ...AUTH_GUARDS,
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
@@ -43,8 +45,4 @@ import { SpreadHistoryModule } from './spread-history/spread-history.module';
     },
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(CorrelationMiddleware).forRoutes('{*splat}');
-  }
-}
+export class AppModule {}

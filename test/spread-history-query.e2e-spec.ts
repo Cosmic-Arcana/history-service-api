@@ -4,7 +4,7 @@ import type { SpreadHistoryPageV1 } from '@cosmic-arcana/sdk';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
-import { TAROT_SPREADS } from '../src/spread-history/application/ports/tarot-spreads.port';
+import { TAROT_SPREADS } from '@/spread-history/application/ports/tarot-spreads.port';
 import { createTestApp, resetDatabase } from './support/test-app';
 
 describe('Feature: read the spread history', () => {

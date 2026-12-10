@@ -7,8 +7,8 @@ import {
   SPREAD_CREATED_QUEUE,
   type SpreadCreatedV1,
 } from '@cosmic-arcana/sdk';
-import { ProjectSpreadCreatedCommand } from '../src/spread-history/application/commands/project-spread-created.command';
-import { TAROT_SPREADS } from '../src/spread-history/application/ports/tarot-spreads.port';
+import { ProjectSpreadCreatedCommand } from '@/spread-history/application/commands/project-spread-created.command';
+import { TAROT_SPREADS } from '@/spread-history/application/ports/tarot-spreads.port';
 import { countRows, createTestApp, resetDatabase } from './support/test-app';
 import { spreadCreated, spreadDetails } from './support/spread-fixtures';
 
