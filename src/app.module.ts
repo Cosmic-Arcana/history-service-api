@@ -1,12 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule, ValidationPipe } from '@nestjs/common';
-import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { CqrsModule } from '@nestjs/cqrs';
 import { BullModule } from '@nestjs/bullmq';
 import { configuration, type AppConfig } from './config/configuration';
 import { validationSchema } from './config/validation.schema';
-import { CorrelationMiddleware } from './common/correlation/correlation.middleware';
-import { LoggingInterceptor } from './common/logging/logging.interceptor';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
 import { SpreadHistoryModule } from './spread-history/spread-history.module';
@@ -26,7 +23,6 @@ import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
       issuer: process.env.ISSUER_URL!,
       audiences: process.env.AUTH_AUDIENCES!.split(','),
     }),
-    CqrsModule.forRoot(),
     DatabaseModule,
     BullModule.forRootAsync({
       inject: [ConfigService],
@@ -39,7 +35,6 @@ import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
   ],
   providers: [
     ...AUTH_GUARDS,
-    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
@@ -50,8 +45,4 @@ import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
     },
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(CorrelationMiddleware).forRoutes('{*splat}');
-  }
-}
+export class AppModule {}
