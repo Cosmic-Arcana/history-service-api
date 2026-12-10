@@ -1,16 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import type {
-  InboxRecord,
-  SpreadHistoryRepositoryPort,
-} from '../application/ports/spread-history-repository.port';
+import type { SpreadHistoryRepositoryPort } from '../application/ports/spread-history-repository.port';
 import type {
   HistoryCursor,
   SpreadHistoryEntry,
   SpreadHistoryLookup,
 } from '../domain/spread-history-entry';
-import { InboxEntity } from './inbox.entity';
 import { SpreadHistoryEntity } from './spread-history.entity';
 
 @Injectable()
