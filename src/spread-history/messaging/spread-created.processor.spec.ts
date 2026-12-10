@@ -1,10 +1,13 @@
 import { Logger } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
-import { SpreadCreatedProcessor } from './spread-created.processor';
 import type { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler';
+import { SpreadCreatedProcessor } from './spread-created.processor';
 
 describe('Feature: report worker errors by what actually happened', () => {
-  const processor = new SpreadCreatedProcessor({} as ProjectSpreadCreatedHandler, {} as ConfigService);
+  const processor = new SpreadCreatedProcessor(
+    {} as ProjectSpreadCreatedHandler,
+    {} as ConfigService,
+  );
   let warn: jest.SpyInstance;
   let error: jest.SpyInstance;
 
