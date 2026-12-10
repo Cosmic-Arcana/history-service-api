@@ -16,7 +16,7 @@ import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
       cache: true,
       load: [configuration],
       validationSchema,
-      validationOptions: { abortEarly: false, allowUnknown: true },
+      validationOptions: { libraryOptions: { abortEarly: false, allowUnknown: true } },
     }),
     // Must stay after ConfigModule.forRoot: it loads .env, which is read while this array is evaluated.
     AuthModule.forRoot({
