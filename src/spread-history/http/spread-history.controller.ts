@@ -9,12 +9,14 @@ import {
   ParseUUIDPipe,
   Query,
 } from '@nestjs/common';
-import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import type { SpreadHistoryItemV1, SpreadHistoryPageV1 } from '@cosmic-arcana/sdk';
 import { decodeCursor, encodeCursor, InvalidCursorError } from '../application/history-cursor';
 import { GetSpreadHistoryItemQuery } from '../application/queries/get-spread-history-item.query';
 import { GetSpreadHistoryQuery } from '../application/queries/get-spread-history.query';
+import { GetSpreadHistoryHandler } from '../application/queries/get-spread-history.handler';
+import { GetSpreadHistoryItemHandler } from '../application/queries/get-spread-history-item.handler';
 import { SoftDeleteSpreadCommand } from '../application/commands/soft-delete-spread.command';
+import { SoftDeleteSpreadHandler } from '../application/commands/soft-delete-spread.handler';
 import type {
   HistoryCursor,
   SpreadHistoryLookup,
@@ -26,8 +28,9 @@ import { CurrentUser, HistoryScope, RequireScopes, SpreadScope } from '@cosmic-a
 @Controller('spread-history')
 export class SpreadHistoryController {
   constructor(
-    private readonly queryBus: QueryBus,
-    private readonly commandBus: CommandBus,
+    private readonly getSpreadHistory: GetSpreadHistoryHandler,
+    private readonly getSpreadHistoryItem: GetSpreadHistoryItemHandler,
+    private readonly softDeleteSpread: SoftDeleteSpreadHandler,
   ) {}
 
   @RequireScopes([HistoryScope.READ, SpreadScope.READ])
@@ -48,7 +51,7 @@ export class SpreadHistoryController {
       }
     }
 
-    const page: SpreadHistoryPage = await this.queryBus.execute(
+    const page: SpreadHistoryPage = await this.getSpreadHistory.execute(
       new GetSpreadHistoryQuery(userId, query.limit ?? DEFAULT_PAGE_SIZE, after),
     );
 
@@ -70,7 +73,7 @@ export class SpreadHistoryController {
     @CurrentUser() userId: string,
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
   ): Promise<SpreadHistoryItemV1> {
-    const lookup: SpreadHistoryLookup = await this.queryBus.execute(
+    const lookup: SpreadHistoryLookup = await this.getSpreadHistoryItem.execute(
       new GetSpreadHistoryItemQuery(userId, spreadId),
     );
     if (lookup.kind === 'removed') {
@@ -96,7 +99,7 @@ export class SpreadHistoryController {
     @CurrentUser() userId: string,
     @Param('spreadId', new ParseUUIDPipe()) spreadId: string,
   ): Promise<{ deleted: true }> {
-    const deleted = await this.commandBus.execute(new SoftDeleteSpreadCommand(userId, spreadId));
+    const deleted = await this.softDeleteSpread.execute(new SoftDeleteSpreadCommand(userId, spreadId));
     if (!deleted) {
       throw new NotFoundException('spread not found');
     }
