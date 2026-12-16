@@ -1,11 +1,12 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { SpreadHistoryPageV1 } from '@cosmic-arcana/sdk';
 import request from 'supertest';
 import type { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
-import { TAROT_SPREADS } from '@/spread-history/application/ports/tarot-spreads.port';
-import { createTestApp, resetDatabase } from './support/test-app';
+import { TAROT_SPREADS } from '../src/spread-history/application/ports/tarot-spreads.port.js';
+import { createTestApp, resetDatabase } from './support/test-app.js';
 
 describe('Feature: read the spread history', () => {
   let app: INestApplication;

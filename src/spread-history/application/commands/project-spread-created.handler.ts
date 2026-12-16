@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { SpreadUnavailableError } from '../../domain/spread-unavailable.error';
+import { SpreadUnavailableError } from '../../domain/spread-unavailable.error.js';
 import {
   SPREAD_HISTORY_REPOSITORY,
   type SpreadHistoryRepositoryPort,
-} from '../ports/spread-history-repository.port';
-import { TAROT_SPREADS, type TarotSpreadsPort } from '../ports/tarot-spreads.port';
+} from '../ports/spread-history-repository.port.js';
+import { TAROT_SPREADS, type TarotSpreadsPort } from '../ports/tarot-spreads.port.js';
 import {
   ProjectSpreadCreatedCommand,
   type ProjectionOutcome,
-} from './project-spread-created.command';
+} from './project-spread-created.command.js';
 
 @Injectable()
 export class ProjectSpreadCreatedHandler {

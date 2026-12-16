@@ -1,4 +1,4 @@
-import type { HistoryCursor } from '../domain/spread-history-entry';
+import type { HistoryCursor } from '../domain/spread-history-entry.js';
 
 export class InvalidCursorError extends Error {
   override readonly name = 'InvalidCursorError';

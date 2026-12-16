@@ -10,19 +10,19 @@ import {
   Query,
 } from '@nestjs/common';
 import type { SpreadHistoryItemV1, SpreadHistoryPageV1 } from '@cosmic-arcana/sdk';
-import { decodeCursor, encodeCursor, InvalidCursorError } from '../application/history-cursor';
-import { GetSpreadHistoryItemQuery } from '../application/queries/get-spread-history-item.query';
-import { GetSpreadHistoryQuery } from '../application/queries/get-spread-history.query';
-import { GetSpreadHistoryHandler } from '../application/queries/get-spread-history.handler';
-import { GetSpreadHistoryItemHandler } from '../application/queries/get-spread-history-item.handler';
-import { SoftDeleteSpreadCommand } from '../application/commands/soft-delete-spread.command';
-import { SoftDeleteSpreadHandler } from '../application/commands/soft-delete-spread.handler';
+import { decodeCursor, encodeCursor, InvalidCursorError } from '../application/history-cursor.js';
+import { GetSpreadHistoryItemQuery } from '../application/queries/get-spread-history-item.query.js';
+import { GetSpreadHistoryQuery } from '../application/queries/get-spread-history.query.js';
+import { GetSpreadHistoryHandler } from '../application/queries/get-spread-history.handler.js';
+import { GetSpreadHistoryItemHandler } from '../application/queries/get-spread-history-item.handler.js';
+import { SoftDeleteSpreadCommand } from '../application/commands/soft-delete-spread.command.js';
+import { SoftDeleteSpreadHandler } from '../application/commands/soft-delete-spread.handler.js';
 import type {
   HistoryCursor,
   SpreadHistoryLookup,
   SpreadHistoryPage,
-} from '../domain/spread-history-entry';
-import { DEFAULT_PAGE_SIZE, GetSpreadHistoryDto } from './get-spread-history.dto';
+} from '../domain/spread-history-entry.js';
+import { DEFAULT_PAGE_SIZE, GetSpreadHistoryDto } from './get-spread-history.dto.js';
 import { CurrentUser, HistoryScope, RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
 
 @Controller('spread-history')

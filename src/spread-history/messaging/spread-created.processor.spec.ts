@@ -1,7 +1,8 @@
+import { jest } from '@jest/globals';
 import { Logger } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
-import type { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler';
-import { SpreadCreatedProcessor } from './spread-created.processor';
+import type { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler.js';
+import { SpreadCreatedProcessor } from './spread-created.processor.js';
 
 describe('Feature: report worker errors by what actually happened', () => {
   const processor = new SpreadCreatedProcessor(

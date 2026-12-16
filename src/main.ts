@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import type { LogLevel } from '@nestjs/common';
-import { AppModule } from './app.module';
-import type { AppConfig } from './config/configuration';
-import { StructuredLogger } from './common/logging/structured-logger.service';
+import { AppModule } from './app.module.js';
+import type { AppConfig } from './config/configuration.js';
+import { StructuredLogger } from './common/logging/structured-logger.service.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });

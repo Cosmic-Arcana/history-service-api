@@ -8,14 +8,14 @@ import {
   SPREAD_CREATED_QUEUE,
   type SpreadCreatedEnvelope,
 } from '@cosmic-arcana/sdk';
-import { runWithCorrelationId } from '../../common/correlation/correlation.storage';
-import { elapsedMs } from '../../common/logging/elapsed-ms';
+import { runWithCorrelationId } from '../../common/correlation/correlation.storage.js';
+import { elapsedMs } from '../../common/logging/elapsed-ms.js';
 import {
   ProjectSpreadCreatedCommand,
   type ProjectionOutcome,
-} from '../application/commands/project-spread-created.command';
-import { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler';
-import type { AppConfig } from '../../config/configuration';
+} from '../application/commands/project-spread-created.command.js';
+import { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler.js';
+import type { AppConfig } from '../../config/configuration.js';
 
 @Processor(SPREAD_CREATED_QUEUE)
 export class SpreadCreatedProcessor extends WorkerHost implements OnApplicationBootstrap {

@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import type { AppConfig } from '../config/configuration';
-import { InboxEntity } from '../spread-history/infrastructure/inbox.entity';
-import { SpreadHistoryEntity } from '../spread-history/infrastructure/spread-history.entity';
-import { CreateSpreadHistoryAndInbox1790092012000 } from './migrations/1790092012000-create-spread-history-and-inbox';
-import { AddSpreadHistoryDeletedAt1790092910000 } from './migrations/1790092910000-add-spread-history-deleted-at';
+import type { AppConfig } from '../config/configuration.js';
+import { InboxEntity } from '../spread-history/infrastructure/inbox.entity.js';
+import { SpreadHistoryEntity } from '../spread-history/infrastructure/spread-history.entity.js';
+import { CreateSpreadHistoryAndInbox1790092012000 } from './migrations/1790092012000-create-spread-history-and-inbox.js';
+import { AddSpreadHistoryDeletedAt1790092910000 } from './migrations/1790092910000-add-spread-history-deleted-at.js';
 
 @Module({
   imports: [

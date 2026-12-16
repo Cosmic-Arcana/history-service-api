@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { SpreadHistoryPage } from '../../domain/spread-history-entry';
+import type { SpreadHistoryPage } from '../../domain/spread-history-entry.js';
 import {
   SPREAD_HISTORY_REPOSITORY,
   type SpreadHistoryRepositoryPort,
-} from '../ports/spread-history-repository.port';
-import { GetSpreadHistoryQuery } from './get-spread-history.query';
+} from '../ports/spread-history-repository.port.js';
+import { GetSpreadHistoryQuery } from './get-spread-history.query.js';
 
 @Injectable()
 export class GetSpreadHistoryHandler {

@@ -1,4 +1,4 @@
-import { decodeCursor, encodeCursor, InvalidCursorError } from './history-cursor';
+import { decodeCursor, encodeCursor, InvalidCursorError } from './history-cursor.js';
 
 describe('history cursor', () => {
   const cursor = {

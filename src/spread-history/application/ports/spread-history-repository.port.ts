@@ -2,7 +2,7 @@ import type {
   HistoryCursor,
   SpreadHistoryEntry,
   SpreadHistoryLookup,
-} from '../../domain/spread-history-entry';
+} from '../../domain/spread-history-entry.js';
 
 export const SPREAD_HISTORY_REPOSITORY = Symbol('SPREAD_HISTORY_REPOSITORY');
 
