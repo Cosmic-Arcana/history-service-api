@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import type { INestApplication } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { Queue, QueueEvents } from 'bullmq';
@@ -7,10 +8,10 @@ import {
   SPREAD_CREATED_QUEUE,
   type SpreadCreatedV1,
 } from '@cosmic-arcana/sdk';
-import { ProjectSpreadCreatedCommand } from '../src/spread-history/application/commands/project-spread-created.command';
-import { TAROT_SPREADS } from '../src/spread-history/application/ports/tarot-spreads.port';
-import { countRows, createTestApp, resetDatabase } from './support/test-app';
-import { spreadCreated, spreadDetails } from './support/spread-fixtures';
+import { ProjectSpreadCreatedCommand } from '../src/spread-history/application/commands/project-spread-created.command.js';
+import { TAROT_SPREADS } from '../src/spread-history/application/ports/tarot-spreads.port.js';
+import { countRows, createTestApp, resetDatabase } from './support/test-app.js';
+import { spreadCreated, spreadDetails } from './support/spread-fixtures.js';
 
 describe('Feature: project spread.created into the spread history', () => {
   let app: INestApplication;

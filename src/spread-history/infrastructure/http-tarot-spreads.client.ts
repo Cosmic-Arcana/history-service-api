@@ -1,14 +1,14 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { parseSpreadDetailsV1, type SpreadDetailsV1 } from '@cosmic-arcana/sdk';
-import type { AppConfig } from '../../config/configuration';
+import type { AppConfig } from '../../config/configuration.js';
 import {
   CORRELATION_ID_HEADER,
   isValidCorrelationId,
-} from '../../common/correlation/correlation.constants';
-import { getCorrelationId } from '../../common/correlation/correlation.storage';
-import { elapsedMs } from '../../common/logging/elapsed-ms';
-import type { TarotSpreadsPort } from '../application/ports/tarot-spreads.port';
+} from '../../common/correlation/correlation.constants.js';
+import { getCorrelationId } from '../../common/correlation/correlation.storage.js';
+import { elapsedMs } from '../../common/logging/elapsed-ms.js';
+import type { TarotSpreadsPort } from '../application/ports/tarot-spreads.port.js';
 
 @Injectable()
 export class HttpTarotSpreadsClient implements TarotSpreadsPort {

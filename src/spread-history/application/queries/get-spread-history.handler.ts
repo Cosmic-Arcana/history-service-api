@@ -1,14 +1,13 @@
-import { Inject } from '@nestjs/common';
-import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
-import type { SpreadHistoryPage } from '../../domain/spread-history-entry';
+import { Inject, Injectable } from '@nestjs/common';
+import type { SpreadHistoryPage } from '../../domain/spread-history-entry.js';
 import {
   SPREAD_HISTORY_REPOSITORY,
   type SpreadHistoryRepositoryPort,
-} from '../ports/spread-history-repository.port';
-import { GetSpreadHistoryQuery } from './get-spread-history.query';
+} from '../ports/spread-history-repository.port.js';
+import { GetSpreadHistoryQuery } from './get-spread-history.query.js';
 
-@QueryHandler(GetSpreadHistoryQuery)
-export class GetSpreadHistoryHandler implements IQueryHandler<GetSpreadHistoryQuery> {
+@Injectable()
+export class GetSpreadHistoryHandler {
   constructor(
     @Inject(SPREAD_HISTORY_REPOSITORY) private readonly history: SpreadHistoryRepositoryPort,
   ) {}

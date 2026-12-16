@@ -1,7 +1,6 @@
 import { Logger, type OnApplicationBootstrap } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';
-import { CommandBus } from '@nestjs/cqrs';
 import { UnrecoverableError, type Job } from 'bullmq';
 import {
   parseSpreadCreatedEnvelope,
@@ -9,20 +8,21 @@ import {
   SPREAD_CREATED_QUEUE,
   type SpreadCreatedEnvelope,
 } from '@cosmic-arcana/sdk';
-import { runWithCorrelationId } from '../../common/correlation/correlation.storage';
-import { elapsedMs } from '../../common/logging/elapsed-ms';
+import { runWithCorrelationId } from '../../common/correlation/correlation.storage.js';
+import { elapsedMs } from '../../common/logging/elapsed-ms.js';
 import {
   ProjectSpreadCreatedCommand,
   type ProjectionOutcome,
-} from '../application/commands/project-spread-created.command';
-import type { AppConfig } from '../../config/configuration';
+} from '../application/commands/project-spread-created.command.js';
+import { ProjectSpreadCreatedHandler } from '../application/commands/project-spread-created.handler.js';
+import type { AppConfig } from '../../config/configuration.js';
 
 @Processor(SPREAD_CREATED_QUEUE)
 export class SpreadCreatedProcessor extends WorkerHost implements OnApplicationBootstrap {
   private readonly logger = new Logger(SpreadCreatedProcessor.name);
 
   constructor(
-    private readonly commandBus: CommandBus,
+    private readonly projector: ProjectSpreadCreatedHandler,
     private readonly config: ConfigService,
   ) {
     super();
@@ -91,7 +91,7 @@ export class SpreadCreatedProcessor extends WorkerHost implements OnApplicationB
     const base = { messagePattern: SPREAD_CREATED_EVENT, eventId: envelope.data.eventId, attempt };
 
     try {
-      const outcome = await this.commandBus.execute(new ProjectSpreadCreatedCommand(envelope.data));
+      const outcome = await this.projector.execute(new ProjectSpreadCreatedCommand(envelope.data));
       this.logger.log('inbound job handled', {
         ...base,
         durationMs: elapsedMs(startedAt),

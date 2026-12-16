@@ -1,8 +1,13 @@
-import * as Joi from 'joi';
+import Joi from 'joi';
 
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string().valid('development', 'test', 'production').default('development'),
   LOG_LEVEL: Joi.string().valid('error', 'warn', 'log', 'debug', 'verbose').default('log'),
+
+  ISSUER_URL: Joi.string()
+    .uri({ scheme: ['http', 'https'] })
+    .required(),
+  AUTH_AUDIENCES: Joi.string().required(),
 
   HTTP_PORT: Joi.number().port().default(3005),
 
